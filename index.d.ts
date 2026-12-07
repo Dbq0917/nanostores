@@ -14,6 +14,21 @@ export {
 export { clean, cleanStores } from './clean-stores/index.js'
 export { batched, computed, StoreValues } from './computed/index.js'
 export {
+  computedFields,
+  computedMap,
+  createDerivedMap,
+  derive,
+  derived,
+  DerivedField,
+  derivedFields,
+  DerivedFields,
+  derivedMap,
+  derivedStore,
+  mapDerived,
+  mapWithDerived,
+  withDerived
+} from './derived/index.js'
+export {
   AllPaths,
   BaseDeepMap,
   deepMap,

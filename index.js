@@ -2,6 +2,19 @@ export { atom, batch, readonlyType } from './atom/index.js'
 export { clean, cleanStores } from './clean-stores/index.js'
 export { batched, computed } from './computed/index.js'
 export {
+  computedFields,
+  computedMap,
+  createDerivedMap,
+  derive,
+  derived,
+  derivedFields,
+  derivedMap,
+  derivedStore,
+  mapDerived,
+  mapWithDerived,
+  withDerived
+} from './derived/index.js'
+export {
   deepMap,
   getKey,
   getPath,

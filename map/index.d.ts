@@ -42,9 +42,8 @@ export type ListenableStore<Value = any> = Gettable<Value> & {
   listen(listener: () => void): () => void
 }
 
-export type StoreValue<SomeStore> = SomeStore extends Gettable<infer Value>
-  ? Value
-  : any
+export type StoreValue<SomeStore> =
+  SomeStore extends Gettable<infer Value> ? Value : any
 
 export type BaseMapStore<Value = any> = {
   setKey: (key: any, value: any) => any
@@ -59,6 +58,33 @@ export type MapStoreKeys<SomeStore> = SomeStore extends MapStore
 export interface MapStore<
   Value extends object = any
 > extends WritableAtom<Value> {
+  /**
+   * Add derived keys to this map. The store keeps their values in the same
+   * map value and ignores direct writes to them.
+   */
+  derive<Fields extends Record<string, any>>(
+    fields: Fields
+  ): MapStore<
+    Value & {
+      [Key in keyof Fields]: Fields[Key] extends (...args: any[]) => infer Value
+        ? Value
+        : any
+    }
+  >
+
+  /**
+   * Alias for {@link MapStore#derive}.
+   */
+  derived<Fields extends Record<string, any>>(
+    fields: Fields
+  ): MapStore<
+    Value & {
+      [Key in keyof Fields]: Fields[Key] extends (...args: any[]) => infer Value
+        ? Value
+        : any
+    }
+  >
+
   /**
    * Compares the previous and next values for a key on `setKey`.
    *
@@ -183,6 +209,29 @@ export interface PreinitializedMapStore<
 export function map<Value extends object, StoreExt extends object = object>(
   value: Value
 ): PreinitializedMapStore<Value> & StoreExt
+
+/**
+ * Create map store with derived keys.
+ *
+ * @param value Initial store value.
+ * @param fields Derived key definitions.
+ * @returns The store object with methods to subscribe.
+ */
+export function map<
+  Value extends object,
+  Fields extends Record<string, any>,
+  StoreExt extends object = object
+>(
+  value: Value,
+  fields: Fields
+): PreinitializedMapStore<
+  Value & {
+    [Key in keyof Fields]: Fields[Key] extends (...args: any[]) => infer Value
+      ? Value
+      : any
+  }
+> &
+  StoreExt
 
 /**
  * Create map store with no initial value, or one that may be missing.
